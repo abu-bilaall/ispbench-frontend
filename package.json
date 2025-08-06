@@ -1,0 +1,46 @@
+{
+  "name": "ispbench-frontend-kiro",
+  "version": "1.0.0",
+  "description": "Modern frontend redesign for ISPBench - ISP benchmarking application",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "build": "webpack --config webpack.prod.js",
+    "build:analyze": "webpack --config webpack.prod.js --analyze",
+    "build:perf": "webpack --config webpack.prod.js --json > webpack-stats.json",
+    "dev": "webpack serve --config webpack.dev.js",
+    "start": "npm run dev",
+    "lighthouse": "lighthouse http://localhost:8889 --output=html --output-path=./lighthouse-report.html",
+    "perf:monitor": "node scripts/performance-monitor.js"
+  },
+  "devDependencies": {
+    "@vitest/ui": "^2.1.8",
+    "@vitest/coverage-v8": "^2.1.8",
+    "copy-webpack-plugin": "^13.0.0",
+    "css-loader": "^7.1.2",
+    "css-minimizer-webpack-plugin": "^7.0.0",
+    "html-loader": "^5.1.0",
+    "html-webpack-plugin": "^5.6.3",
+    "jsdom": "^25.0.1",
+    "lighthouse": "^12.2.1",
+    "mini-css-extract-plugin": "^2.9.2",
+    "puppeteer": "^23.9.0",
+    "style-loader": "^4.0.0",
+    "terser-webpack-plugin": "^5.3.10",
+    "vitest": "^2.1.8",
+    "webpack": "^5.99.9",
+    "webpack-bundle-analyzer": "^4.10.2",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.2",
+    "webpack-merge": "^6.0.1"
+  },
+  "dependencies": {
+    "inter-ui": "^4.0.2"
+  }
+}
