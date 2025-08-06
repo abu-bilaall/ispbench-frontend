@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Viewport and responsive meta tags -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- SEO and description meta tags -->
+    <meta name="description"
+        content="Benchmark your ISP with ISPBench - a modern, accurate speed testing tool that measures download, upload, ping, and jitter performance across Nigerian ISPs">
+    <meta name="keywords" content="ISP benchmark, speed test, internet speed, bandwidth test, Nigeria ISP, MTN, Airtel, Glo, 9mobile">
+    <meta name="author" content="ISPBench">
+
+    <!-- Open Graph meta tags for social sharing -->
+    <meta property="og:title" content="ISPBench - Modern ISP Benchmarking Tool">
+    <meta property="og:description" content="Benchmark your ISP with our modern, accurate speed testing tool">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/assets/speedcon-logo.png">
+
+    <!-- Twitter Card meta tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ISPBench - ISP Benchmarking Tool">
+    <meta name="twitter:description" content="Benchmark your ISP with our modern, accurate speed testing tool">
+
+    <!-- Title -->
+    <title>ISPBench - Modern ISP Benchmarking Tool</title>
+
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+
+    <!-- Preconnect to font providers for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Font preloading for critical fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" as="style"
+        onload="this.onload=null;this.rel='stylesheet'">
+
+    <!-- Fallback for font loading -->
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+    </noscript>
+
+    <!-- Favicon and app icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/speedcon-logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/speedcon-logo.png">
+    <link rel="apple-touch-icon" href="/assets/speedcon-logo.png">
+
+    <!-- PWA and mobile app meta tags -->
+    <meta name="theme-color" content="#ccff33">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ISPBench">
+
+    <!-- Performance optimization meta tags -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Preload critical assets -->
+    <link rel="preload" href="/assets/speedcon-logo.png" as="image" type="image/png">
+</head>
+
+<body>
+
+
+    <!-- Main application container -->
+    <div id="app" role="application" aria-label="ISPBench Speed Test Application">
+
+        <!-- Application header -->
+        <header role="banner" aria-label="Site header">
+            <div class="header-container">
+                <div class="logo-section">
+                    <img src="/assets/speedcon-logo.png" alt="ISPBench Logo" class="logo" width="28" height="28">
+                    <h1 class="site-title">ispbench</h1>
+                </div>
+
+                <!-- Navigation menu -->
+                <nav role="navigation" aria-label="Main navigation">
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none">
+                            <button type="button" class="nav-button" role="menuitem" aria-current="page"
+                                data-page="speed-test">
+                                <span class="nav-text">Speed Test</span>
+                            </button>
+                        </li>
+                        <li role="none">
+                            <button type="button" class="nav-button" role="menuitem" data-page="location-search">
+                                <span class="nav-text">Compare ISPs</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main content area -->
+        <main id="main-content" role="main" aria-label="Main content">
+
+            <!-- Loading screen shown during app initialization -->
+            <div class="loading-screen" role="status" aria-live="polite" aria-label="Loading application">
+                <div class="loading-spinner" aria-hidden="true"></div>
+                <p class="loading-text">Loading ISPBench...</p>
+                <span class="sr-only">Please wait while the application loads</span>
+            </div>
+
+            <!-- Speed test page -->
+            <section id="speed-test-page" class="page-section" role="region" aria-labelledby="speed-test-heading"
+                style="display: none;">
+                <div class="page-container">
+                    <header class="page-header">
+                        <h2 id="speed-test-heading" class="page-title">Internet Speed Test</h2>
+                        <p class="page-description">Test your internet connection speed and performance</p>
+                    </header>
+
+                    <!-- Speed test content will be dynamically inserted here -->
+                    <div id="speed-test-container" class="content-container" role="region"
+                        aria-label="Speed test interface">
+                        <!-- SpeedTest component will be mounted here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Location search and ISP comparison page -->
+            <section id="location-search-page" class="page-section" role="region"
+                aria-labelledby="location-search-heading" style="display: none;">
+                <div class="page-container">
+                    <header class="page-header">
+                        <h2 id="location-search-heading" class="page-title">Compare ISP Speeds</h2>
+                        <p class="page-description">Search for locations and compare internet speeds across different
+                            ISPs</p>
+                    </header>
+
+                    <!-- Location search input -->
+                    <div id="location-search-container" class="content-container" role="region"
+                        aria-label="Location search input">
+                        <!-- LocationSearch component will be mounted here -->
+                    </div>
+
+                    <!-- ISP comparison cards -->
+                    <div id="isp-cards-container" class="content-container" role="region"
+                        aria-label="ISP speed comparison cards">
+                        <!-- ISPCards component will be mounted here -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Application footer -->
+        <footer role="contentinfo" aria-label="Site footer" class="simple-footer">
+            <p class="footer-text">
+                Powered by <a href="https://github.com/librespeed/speedtest" target="_blank" rel="noopener noreferrer"
+                    class="librespeed-link">LibreSpeed</a>
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Modal container for dynamic modals -->
+    <div id="modal-root" role="dialog" aria-hidden="true" aria-modal="false">
+        <!-- Modal components will be dynamically inserted here -->
+    </div>
+
+    <!-- Screen reader announcements -->
+    <div id="announcements" role="status" aria-live="polite" aria-atomic="true" class="sr-only">
+        <!-- Dynamic announcements for screen readers -->
+    </div>
+
+    <!-- Fallback for users with JavaScript disabled -->
+    <noscript>
+        <div class="noscript-message" role="alert">
+            <div class="noscript-container">
+                <h1>JavaScript Required</h1>
+                <p>This application requires JavaScript to function properly. Please enable JavaScript in your browser
+                    settings and refresh the page.</p>
+                <p>If you continue to experience issues, please ensure you are using a modern web browser that supports
+                    JavaScript ES6+ features.</p>
+            </div>
+        </div>
+    </noscript>
+
+    <!-- Screen reader only content -->
+    <div class="sr-only">
+        <h2>Accessibility Information</h2>
+        <p>This application provides internet speed testing functionality. Use Tab to navigate between interactive
+            elements, Enter or Space to activate buttons, and Escape to close modals or cancel operations.</p>
+    </div>
+
+</body>
+
+</html>

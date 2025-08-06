@@ -1,0 +1,918 @@
+/* Gauge Components */
+
+/* Base Gauge Container */
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.gauge {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SVG Gauge Styles */
+.gauge-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.gauge-track {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.gauge-progress {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--duration-slow) var(--ease-out);
+  filter: url(#glow);
+}
+
+/* Gradient Definitions for SVG Stop Elements */
+.gauge-gradient-download {
+  stop-color: var(--primary-green);
+}
+
+.gauge-gradient-download-end {
+  stop-color: var(--accent-blue);
+}
+
+.gauge-gradient-upload {
+  stop-color: var(--accent-blue);
+}
+
+.gauge-gradient-upload-end {
+  stop-color: var(--accent-orange);
+}
+
+.gauge-gradient-ping {
+  stop-color: var(--accent-orange);
+}
+
+.gauge-gradient-ping-end {
+  stop-color: var(--warning);
+}
+
+.gauge-gradient-jitter {
+  stop-color: var(--warning);
+}
+
+.gauge-gradient-jitter-end {
+  stop-color: var(--error);
+}
+
+/* Gauge Center Content */
+.gauge-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.gauge-value {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  line-height: 1;
+  margin-bottom: var(--space-1);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.gauge-unit {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.gauge-label {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+  margin-top: var(--space-2);
+  text-align: center;
+}
+
+/* Gauge Sizes */
+.gauge-sm {
+  width: 120px;
+  height: 120px;
+}
+
+.gauge-sm .gauge-value {
+  font-size: var(--text-xl);
+}
+
+.gauge-sm .gauge-unit {
+  font-size: var(--text-xs);
+}
+
+.gauge-sm .gauge-track,
+.gauge-sm .gauge-progress {
+  stroke-width: 6;
+}
+
+.gauge-lg {
+  width: 280px;
+  height: 280px;
+}
+
+.gauge-lg .gauge-value {
+  font-size: var(--text-4xl);
+}
+
+.gauge-lg .gauge-unit {
+  font-size: var(--text-base);
+}
+
+.gauge-lg .gauge-track,
+.gauge-lg .gauge-progress {
+  stroke-width: 12;
+}
+
+/* Gauge States */
+.gauge-idle .gauge-progress {
+  stroke: var(--bg-tertiary);
+  stroke-dasharray: 0 628;
+}
+
+.gauge-testing .gauge-progress {
+  animation: gauge-pulse 2s ease-in-out infinite;
+}
+
+.gauge-complete .gauge-progress {
+  filter: url(#glow) brightness(1.2);
+}
+
+@keyframes gauge-pulse {
+  0%, 100% {
+    filter: url(#glow) brightness(1);
+  }
+  50% {
+    filter: url(#glow) brightness(1.5);
+  }
+}
+
+/* Multi-Gauge Layout */
+.gauge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-8);
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.gauge-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+/* Speed Test Specific Gauges */
+.speed-gauge-container {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--bg-tertiary);
+}
+
+.primary-gauge {
+  width: 280px;
+  height: 280px;
+}
+
+.secondary-gauge {
+  width: 160px;
+  height: 160px;
+}
+
+/* Gauge Metrics Display */
+.gauge-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  min-width: 120px;
+}
+
+.gauge-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--bg-tertiary);
+}
+
+.gauge-metric:last-child {
+  border-bottom: none;
+}
+
+.gauge-metric-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+}
+
+.gauge-metric-value {
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: var(--font-semibold);
+}
+
+/* Progress Ring Animation */
+.gauge-progress-ring {
+  stroke-dasharray: 628; /* 2 * π * 100 (radius) */
+  stroke-dashoffset: 628;
+  animation: gauge-fill var(--duration-slow) var(--ease-out) forwards;
+}
+
+@keyframes gauge-fill {
+  from {
+    stroke-dashoffset: 628;
+  }
+  to {
+    stroke-dashoffset: var(--gauge-offset, 628);
+  }
+}
+
+/* Gauge Status Indicators */
+.gauge-status {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--success);
+  box-shadow: 0 0 0 2px var(--bg-card);
+}
+
+.gauge-status.testing {
+  background-color: var(--warning);
+  animation: pulse 1.5s infinite;
+}
+
+.gauge-status.error {
+  background-color: var(--error);
+}
+
+.gauge-status.idle {
+  background-color: var(--text-muted);
+}
+
+/* Loading Animation for Gauges */
+.gauge-loading {
+  position: relative;
+}
+
+.gauge-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--primary-green) 90deg,
+    transparent 180deg
+  );
+  border-radius: 50%;
+  animation: gauge-spin 2s linear infinite;
+  mask: radial-gradient(circle, transparent 70%, black 71%);
+  -webkit-mask: radial-gradient(circle, transparent 70%, black 71%);
+}
+
+@keyframes gauge-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Gauge Tooltips */
+.gauge-tooltip {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-out);
+  z-index: var(--z-tooltip);
+}
+
+.gauge-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid var(--bg-primary);
+}
+
+.gauge:hover .gauge-tooltip {
+  opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .gauge {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .gauge-value {
+    font-size: var(--text-2xl);
+  }
+  
+  .gauge-lg {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .gauge-lg .gauge-value {
+    font-size: var(--text-3xl);
+  }
+  
+  .gauge-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  
+  .gauge-row {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  
+  .speed-gauge-container {
+    padding: var(--space-6);
+  }
+  
+  .primary-gauge {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .secondary-gauge {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gauge {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .gauge-value {
+    font-size: var(--text-xl);
+  }
+  
+  .gauge-container {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+  
+  .speed-gauge-container {
+    padding: var(--space-4);
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .gauge-track {
+    stroke: #ffffff;
+    stroke-width: 10;
+  }
+  
+  .gauge-progress {
+    stroke-width: 10;
+  }
+  
+  .gauge-value {
+    color: #ffffff;
+    text-shadow: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .gauge-progress {
+    transition: none;
+  }
+  
+  .gauge-testing .gauge-progress {
+    animation: none;
+  }
+  
+  .gauge-progress-ring {
+    animation: none;
+    stroke-dashoffset: var(--gauge-offset, 628);
+  }
+  
+  .gauge-loading::after {
+    animation: none;
+  }
+  
+  .gauge-status.testing {
+    animation: none;
+  }
+}
+
+/* SpeedTest Component Styles */
+.speed-test-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-6);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ISP Information Display */
+.isp-info-container {
+  width: 100%;
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.isp-info {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid var(--bg-tertiary);
+  box-shadow: var(--shadow-md);
+  display: inline-block;
+  min-width: 300px;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.isp-info.detecting {
+  opacity: 0.7;
+}
+
+.isp-info.detected {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.isp-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.isp-name {
+  font-size: var(--text-lg);
+  color: var(--primary-green);
+  font-weight: var(--font-semibold);
+  font-family: var(--font-mono);
+}
+
+/* Speed Gauges Container */
+.speed-gauges-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+/* Primary Gauges (Download/Upload) */
+.primary-gauges {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.gauge-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Secondary Metrics (Ping/Jitter) */
+.secondary-gauges {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.metric-card {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  border: 1px solid var(--bg-tertiary);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  min-width: 140px;
+  position: relative;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.metric-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.metric-value {
+  font-size: var(--text-3xl);
+  color: var(--text-primary);
+  font-weight: var(--font-bold);
+  font-family: var(--font-mono);
+  line-height: 1;
+  margin-bottom: var(--space-1);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.metric-unit {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.metric-status {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.metric-status.testing {
+  background-color: var(--warning);
+  animation: pulse 1.5s infinite;
+}
+
+.metric-status.complete {
+  background-color: var(--success);
+}
+
+.metric-status.error {
+  background-color: var(--error);
+}
+
+/* Speed Test Controls */
+.speed-test-controls {
+  margin-top: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.info-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: 2px solid var(--text-muted);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.info-btn:hover {
+  border-color: var(--primary-green);
+  color: var(--primary-green);
+  background-color: rgba(204, 255, 51, 0.1);
+}
+
+.info-btn:focus {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+}
+
+.speed-test-btn {
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-hover) 100%);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-width: 160px;
+  min-height: 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.speed-test-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(135deg, var(--primary-green-hover) 0%, var(--primary-green-active) 100%);
+}
+
+.speed-test-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}
+
+.speed-test-btn.running {
+  background: linear-gradient(135deg, var(--error) 0%, #cc0000 100%);
+  color: var(--text-primary);
+}
+
+.speed-test-btn.running:hover:not(:disabled) {
+  background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+}
+
+.speed-test-btn.error {
+  background: linear-gradient(135deg, var(--warning) 0%, #cc7700 100%);
+  color: var(--bg-primary);
+}
+
+.speed-test-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-text {
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.btn-spinner {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Test Progress */
+.test-progress {
+  width: 100%;
+  max-width: 400px;
+  margin-top: var(--space-4);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-green) 0%, var(--accent-blue) 100%);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-normal) var(--ease-out);
+  width: 0%;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  animation: progress-shine 2s infinite;
+}
+
+@keyframes progress-shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-text {
+  text-align: center;
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+}
+
+/* Enhanced Gauge Animations */
+.gauge-idle .gauge-progress {
+  stroke-dashoffset: 565.48;
+  opacity: 0.3;
+}
+
+.gauge-testing .gauge-progress {
+  opacity: 1;
+  filter: url(#glow) brightness(1.2);
+}
+
+.gauge-complete .gauge-progress {
+  opacity: 1;
+  filter: url(#glow) brightness(1.4);
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive Design for SpeedTest */
+@media (max-width: 768px) {
+  .speed-test-container {
+    padding: var(--space-4);
+    gap: var(--space-6);
+    height: 100%;
+    justify-content: center;
+  }
+  
+  .primary-gauges {
+    gap: var(--space-6);
+    flex-wrap: nowrap;
+  }
+  
+  .secondary-gauges {
+    gap: var(--space-4);
+    flex-wrap: nowrap;
+  }
+  
+  .gauge {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .gauge-value {
+    font-size: var(--text-xl);
+  }
+  
+  .primary-gauge {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .metric-card {
+    min-width: 100px;
+    padding: var(--space-3);
+  }
+  
+  .metric-value {
+    font-size: var(--text-xl);
+  }
+  
+  .isp-info {
+    min-width: 250px;
+    padding: var(--space-3) var(--space-4);
+  }
+  
+  .speed-test-btn {
+    min-width: 140px;
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .speed-test-container {
+    padding: var(--space-3);
+    gap: var(--space-4);
+  }
+  
+  .primary-gauges {
+    gap: var(--space-4);
+    flex-wrap: nowrap;
+  }
+  
+  .secondary-gauges {
+    gap: var(--space-3);
+    flex-wrap: nowrap;
+  }
+  
+  .gauge {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .gauge-value {
+    font-size: var(--text-lg);
+  }
+  
+  .primary-gauge {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .metric-card {
+    min-width: 90px;
+    padding: var(--space-2);
+  }
+  
+  .metric-value {
+    font-size: var(--text-lg);
+  }
+  
+  .metric-label {
+    font-size: var(--text-xs);
+  }
+  
+  .isp-info {
+    min-width: 200px;
+    padding: var(--space-2) var(--space-3);
+  }
+  
+  .isp-name {
+    font-size: var(--text-base);
+  }
+  
+  .speed-test-btn {
+    min-width: 120px;
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+  }
+}
+
+/* SVG Filter Definitions */
+.gauge-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Glow effect filter */
+#glow {
+  filter: drop-shadow(0 0 6px currentColor);
+}

@@ -1,0 +1,510 @@
+/**
+ * Accessibility Styles
+ * 
+ * Comprehensive accessibility styles including:
+ * - Focus indicators with proper contrast ratios
+ * - Screen reader only content
+ * - Skip links
+ * - High contrast mode support
+ * - Reduced motion preferences
+ * - Keyboard navigation indicators
+ */
+
+/* Screen Reader Only Content */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Skip Links */
+.skip-links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  z-index: 10000;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--bg-primary);
+  color: var(--primary-green);
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid var(--primary-green);
+  border-radius: var(--border-radius);
+  font-size: var(--text-sm);
+  line-height: 1;
+  transition: top var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 6px;
+  outline: none;
+}
+
+.skip-link:hover {
+  background-color: var(--primary-green);
+  color: var(--bg-primary);
+}
+
+/* Focus Indicators */
+:focus {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+/* Enhanced focus for interactive elements */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--primary-green);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--bg-primary), 0 0 0 4px var(--primary-green);
+}
+
+/* Focus indicators for cards and interactive containers */
+.card:focus-within,
+.isp-card:focus-visible,
+.autocomplete-item:focus-visible {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--bg-primary), 0 0 0 4px rgba(204, 255, 51, 0.3);
+}
+
+/* Focus indicators for form elements */
+.form-input:focus,
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 3px rgba(204, 255, 51, 0.2);
+}
+
+.form-input:focus-visible,
+.search-input:focus-visible {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 1px;
+}
+
+/* Focus indicators for buttons */
+.btn:focus-visible,
+.speed-test-btn:focus-visible,
+.nav-button:focus-visible {
+  outline: 3px solid var(--primary-green);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--bg-primary), 0 0 0 5px rgba(204, 255, 51, 0.4);
+}
+
+/* Focus indicators for modal elements */
+.modal-close:focus-visible {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+/* Focus indicators for gauge elements */
+.gauge:focus-visible {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+/* Keyboard navigation indicators */
+.keyboard-navigation .nav-button:focus,
+.keyboard-navigation .autocomplete-item:focus,
+.keyboard-navigation .isp-card:focus {
+  background-color: rgba(204, 255, 51, 0.1);
+  transform: translateY(-1px);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :focus-visible {
+    outline: 3px solid;
+    outline-offset: 2px;
+  }
+  
+  .skip-link {
+    border-width: 3px;
+    font-weight: 700;
+  }
+  
+  .btn:focus-visible,
+  .speed-test-btn:focus-visible {
+    outline: 4px solid;
+    outline-offset: 3px;
+  }
+  
+  .card:focus-within,
+  .isp-card:focus-visible {
+    outline: 3px solid;
+    outline-offset: 3px;
+  }
+  
+  /* Ensure sufficient contrast for text */
+  .gauge-value,
+  .metric-value,
+  .isp-name,
+  .btn-text {
+    font-weight: 600;
+  }
+}
+
+/* Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+  
+  .keyboard-navigation .nav-button:focus,
+  .keyboard-navigation .autocomplete-item:focus,
+  .keyboard-navigation .isp-card:focus {
+    transform: none;
+    transition: none;
+  }
+  
+  /* Disable animations for focus indicators */
+  :focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  .card:focus-within {
+    transition: none;
+  }
+}
+
+/* Touch Target Sizing for Accessibility */
+@media (pointer: coarse) {
+  /* Ensure minimum touch target size of 44px */
+  button,
+  input,
+  select,
+  textarea,
+  a,
+  [tabindex]:not([tabindex="-1"]) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .nav-button {
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
+  }
+  
+  .autocomplete-item {
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
+  }
+  
+  .modal-close {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  .speed-test-btn {
+    min-height: 56px;
+    padding: var(--space-4) var(--space-6);
+  }
+}
+
+/* Keyboard Navigation Styles */
+.keyboard-user :focus-visible {
+  outline: 3px solid var(--primary-green);
+  outline-offset: 2px;
+}
+
+.keyboard-user button:focus-visible,
+.keyboard-user input:focus-visible,
+.keyboard-user select:focus-visible,
+.keyboard-user textarea:focus-visible {
+  box-shadow: 0 0 0 1px var(--bg-primary), 0 0 0 4px var(--primary-green);
+}
+
+/* Screen Reader Announcements Container */
+#announcements {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Loading States for Screen Readers */
+[aria-busy="true"] {
+  position: relative;
+}
+
+[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+/* Error States */
+[aria-invalid="true"] {
+  border-color: var(--error) !important;
+  box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.2) !important;
+}
+
+[aria-invalid="true"]:focus {
+  outline-color: var(--error);
+  box-shadow: 0 0 0 1px var(--bg-primary), 0 0 0 4px var(--error);
+}
+
+/* Progress Indicators */
+[role="progressbar"] {
+  position: relative;
+}
+
+[role="progressbar"]:focus-visible {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+}
+
+/* Status Indicators */
+[role="status"],
+[role="alert"] {
+  border-radius: var(--border-radius);
+}
+
+[role="alert"] {
+  padding: var(--space-3);
+  background-color: rgba(244, 67, 54, 0.1);
+  border: 1px solid var(--error);
+  color: var(--error);
+}
+
+/* Live Regions */
+[aria-live="polite"],
+[aria-live="assertive"] {
+  position: relative;
+}
+
+/* Modal Accessibility */
+.modal-backdrop[aria-hidden="false"] {
+  display: flex;
+}
+
+.modal-backdrop[aria-hidden="true"] {
+  display: none;
+}
+
+/* Dropdown Accessibility */
+[role="listbox"] {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: var(--bg-card);
+}
+
+[role="option"] {
+  cursor: pointer;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+}
+
+[role="option"]:last-child {
+  border-bottom: none;
+}
+
+[role="option"][aria-selected="true"] {
+  background-color: var(--primary-green);
+  color: var(--bg-primary);
+}
+
+[role="option"]:hover,
+[role="option"]:focus {
+  background-color: rgba(204, 255, 51, 0.1);
+}
+
+[role="option"]:focus-visible {
+  outline: 2px solid var(--primary-green);
+  outline-offset: -2px;
+}
+
+/* Card Accessibility */
+.isp-card[role="button"] {
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.isp-card[role="button"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.isp-card[role="button"]:focus-visible {
+  transform: translateY(-1px);
+}
+
+.isp-card[role="button"]:active {
+  transform: translateY(0);
+}
+
+/* Navigation Accessibility */
+.nav-button[aria-current="page"] {
+  position: relative;
+  color: var(--primary-green);
+  background-color: rgba(204, 255, 51, 0.1);
+}
+
+.nav-button[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background-color: var(--primary-green);
+  border-radius: 50%;
+}
+
+/* Form Accessibility */
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background-color: rgba(244, 67, 54, 0.1);
+  border: 1px solid var(--error);
+  border-radius: var(--border-radius);
+  color: var(--error);
+  font-size: var(--text-sm);
+  margin-top: var(--space-2);
+}
+
+.form-error .error-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+/* Loading Shimmer for Screen Readers */
+.loading-shimmer {
+  background: linear-gradient(90deg, 
+    var(--bg-tertiary) 25%, 
+    var(--bg-card) 50%, 
+    var(--bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-shimmer {
+    animation: none;
+    background: var(--bg-tertiary);
+  }
+}
+
+/* Print Accessibility */
+@media print {
+  .skip-links,
+  .sr-only,
+  #announcements {
+    display: none !important;
+  }
+  
+  :focus-visible {
+    outline: 2px solid #000 !important;
+  }
+  
+  .btn,
+  .card,
+  .modal {
+    border: 1px solid #000 !important;
+  }
+}
+
+/* Dark Mode Accessibility Adjustments */
+@media (prefers-color-scheme: dark) {
+  :focus-visible {
+    outline-color: var(--primary-green);
+  }
+  
+  .skip-link {
+    background-color: var(--bg-primary);
+    color: var(--primary-green);
+    border-color: var(--primary-green);
+  }
+  
+  [role="alert"] {
+    background-color: rgba(244, 67, 54, 0.2);
+    border-color: var(--error);
+  }
+}
+
+/* Windows High Contrast Mode */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid ButtonText;
+    outline-offset: 2px;
+  }
+  
+  .skip-link {
+    background-color: ButtonFace;
+    color: ButtonText;
+    border: 2px solid ButtonText;
+  }
+  
+  .btn:focus-visible {
+    outline: 3px solid ButtonText;
+    outline-offset: 2px;
+  }
+  
+  [role="alert"] {
+    background-color: Canvas;
+    border: 2px solid ButtonText;
+    color: CanvasText;
+  }
+  
+  .card:focus-within {
+    outline: 2px solid ButtonText;
+    outline-offset: 2px;
+  }
+}

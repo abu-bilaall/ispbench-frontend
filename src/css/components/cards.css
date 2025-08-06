@@ -1,0 +1,398 @@
+/* Card Components */
+
+/* Base Card Styles */
+.card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: all var(--duration-normal) var(--ease-out);
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--primary-green);
+}
+
+.card:focus-within {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+}
+
+/* Card Header */
+.card-header {
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--bg-tertiary);
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+}
+
+.card-title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-2) 0;
+  line-height: var(--leading-tight);
+}
+
+.card-subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin: 0;
+  font-weight: var(--font-normal);
+}
+
+/* Card Body */
+.card-body {
+  padding: var(--space-6);
+}
+
+.card-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Card Footer */
+.card-footer {
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--bg-tertiary);
+  background-color: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+
+
+/* Card Status Indicators */
+.card-status {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--success);
+  box-shadow: 0 0 0 2px var(--bg-card);
+}
+
+.card-status.loading {
+  background-color: var(--warning);
+  animation: pulse 2s infinite;
+}
+
+.card-status.error {
+  background-color: var(--error);
+}
+
+.card-status.unavailable {
+  background-color: var(--text-muted);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Loading Card States */
+.card-loading {
+  pointer-events: none;
+}
+
+.card-loading .card-title,
+.card-loading .card-subtitle,
+.card-loading .metric-value {
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+  color: transparent;
+}
+
+.card-loading .card-title {
+  height: 24px;
+  width: 70%;
+}
+
+.card-loading .card-subtitle {
+  height: 16px;
+  width: 50%;
+}
+
+.card-loading .metric-value {
+  height: 20px;
+  width: 60px;
+}
+
+/* Loading shimmer for ISP cards */
+.loading-shimmer {
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+  color: transparent;
+}
+
+.card-loading .isp-logo-simple.loading-shimmer {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.card-loading .isp-name-simple.loading-shimmer {
+  height: 20px;
+  width: 120px;
+  flex: none;
+}
+
+.card-loading .isp-speed-simple.loading-shimmer {
+  height: 40px;
+  width: 80px;
+  min-width: 80px;
+}
+
+@keyframes loading-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Empty State Card */
+.card-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  text-align: center;
+  min-height: 200px;
+  border: 2px dashed var(--bg-tertiary);
+  background: none;
+}
+
+.card-empty-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-4);
+  opacity: 0.5;
+}
+
+.card-empty-title {
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.card-empty-description {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  max-width: 300px;
+}
+
+/* ISP Cards Simple List Style */
+.isp-cards-wrapper {
+  width: 100%;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.isp-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.isp-card-simple {
+  display: flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--bg-tertiary);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.isp-card-simple:last-child {
+  border-bottom: none;
+}
+
+.isp-card-simple:hover {
+  background-color: var(--bg-secondary);
+}
+
+.isp-logo-simple {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--primary-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--space-4);
+  flex-shrink: 0;
+}
+
+.isp-logo-simple img,
+.isp-logo-simple .isp-logo-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+.isp-logo-fallback-simple {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  background: var(--primary-green);
+  border-radius: 50%;
+}
+
+.isp-name-simple {
+  flex: 1;
+  font-size: var(--text-lg);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+  margin-right: var(--space-4);
+}
+
+.isp-speed-simple {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  min-width: 120px;
+}
+
+.speed-value {
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  font-family: var(--font-mono);
+}
+
+.speed-value.download {
+  color: var(--primary-green);
+}
+
+.speed-value.upload {
+  color: var(--text-muted);
+}
+
+.speed-no-data {
+  font-size: var(--text-base);
+  color: var(--primary-green);
+  font-weight: var(--font-medium);
+}
+
+
+
+/* ISP Cards Error State */
+.isp-cards-error {
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.isp-cards-error-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.isp-cards-error .error-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--error);
+  opacity: 0.8;
+}
+
+.isp-cards-error .error-message {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: var(--leading-relaxed);
+}
+
+/* Card Grid Layout */
+.card-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.card-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.card-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .card {
+    border-radius: var(--radius-lg);
+  }
+  
+  .card-header,
+  .card-body {
+    padding: var(--space-4);
+  }
+  
+  .card-footer {
+    padding: var(--space-3) var(--space-4);
+  }
+  
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  
+  .card:hover {
+    transform: none; /* Disable hover transforms on mobile */
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .card {
+    border: 2px solid var(--text-primary);
+  }
+  
+  .card:hover {
+    border-color: var(--primary-green);
+    border-width: 3px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  
+  .card:hover {
+    transform: none;
+  }
+  
+  .speed-progress-fill {
+    transition: none;
+  }
+  
+  .speed-progress-fill::after {
+    animation: none;
+  }
+  
+  .card-loading .card-title,
+  .card-loading .card-subtitle,
+  .card-loading .metric-value {
+    animation: none;
+  }
+}
