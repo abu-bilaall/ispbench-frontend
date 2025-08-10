@@ -312,8 +312,8 @@ export const BETA_LOCATIONS = [
   {
     name: "School of Computing, FUTA (SOC)",
     shortName: "SOC",
-    latitude: 7.30000,
-    longitude: 5.13500
+    latitude: 7.304170,
+    longitude: 5.132946
   },
   {
     name: "Test Hostel Location",
@@ -323,23 +323,123 @@ export const BETA_LOCATIONS = [
   }
 ];
 
+// Coordinate caching for beta locations
+const COORDINATE_CACHE_KEY = 'betaLocationCoords';
+const CACHE_DURATION_MS = 5 * 60 * 1000; // 5 minutes
+
 /**
- * Validate if coordinates are within beta test zones
+ * Cache coordinates when user is within a beta location
+ * @param {number} lat - Latitude
+ * @param {number} lng - Longitude
+ * @param {Object} betaLocation - Beta location data
+ */
+function cacheCoordinates(lat, lng, betaLocation) {
+  const cacheData = {
+    latitude: lat,
+    longitude: lng,
+    betaLocation,
+    timestamp: Date.now(),
+    expiresAt: Date.now() + CACHE_DURATION_MS
+  };
+  
+  try {
+    localStorage.setItem(COORDINATE_CACHE_KEY, JSON.stringify(cacheData));
+    console.log(`Cached coordinates for beta location: ${betaLocation.name}`);
+  } catch (error) {
+    console.warn('Failed to cache coordinates:', error);
+  }
+}
+
+/**
+ * Get cached coordinates if still valid
+ * @returns {Object|null} Cached coordinate data or null if expired/invalid
+ */
+function getCachedCoordinates() {
+  try {
+    const cached = localStorage.getItem(COORDINATE_CACHE_KEY);
+    if (!cached) return null;
+    
+    const cacheData = JSON.parse(cached);
+    
+    // Check if cache is still valid
+    if (Date.now() > cacheData.expiresAt) {
+      localStorage.removeItem(COORDINATE_CACHE_KEY);
+      return null;
+    }
+    
+    return cacheData;
+  } catch (error) {
+    console.warn('Failed to read cached coordinates:', error);
+    localStorage.removeItem(COORDINATE_CACHE_KEY);
+    return null;
+  }
+}
+
+/**
+ * Clear cached coordinates
+ */
+export function clearCachedCoordinates() {
+  localStorage.removeItem(COORDINATE_CACHE_KEY);
+}
+
+/**
+ * Get cached coordinate info for debugging/display purposes
+ * @returns {Object|null} Cache info or null if no cache
+ */
+export function getCachedCoordinateInfo() {
+  const cached = getCachedCoordinates();
+  if (!cached) return null;
+  
+  return {
+    location: cached.betaLocation.name,
+    shortName: cached.betaLocation.shortName,
+    cachedAt: new Date(cached.timestamp).toLocaleString(),
+    expiresAt: new Date(cached.expiresAt).toLocaleString(),
+    timeRemaining: Math.max(0, cached.expiresAt - Date.now())
+  };
+}
+
+/**
+ * Validate if coordinates are within beta test zones with caching support
  * @param {number} userLat - User latitude
  * @param {number} userLng - User longitude
+ * @param {boolean} useCache - Whether to use cached coordinates if available
  * @returns {Object|null} Matching location or null
  */
-export function findBetaLocation(userLat, userLng) {
+export function findBetaLocation(userLat, userLng, useCache = true) {
   const RADIUS_METERS = 200;
 
+  // Check if we should use cached coordinates
+  if (useCache) {
+    const cached = getCachedCoordinates();
+    if (cached) {
+      console.log(`Using cached coordinates for ${cached.betaLocation.name}`);
+      return {
+        ...cached.betaLocation,
+        distance: Math.round(calculateDistance(userLat, userLng, cached.latitude, cached.longitude)),
+        fromCache: true,
+        cachedCoords: {
+          latitude: cached.latitude,
+          longitude: cached.longitude
+        }
+      };
+    }
+  }
+
+  // Check current coordinates against beta locations
   for (const location of BETA_LOCATIONS) {
     const distance = calculateDistance(userLat, userLng, location.latitude, location.longitude);
     
     if (distance <= RADIUS_METERS) {
-      return {
+      const betaLocation = {
         ...location,
         distance: Math.round(distance)
       };
+      
+      // Cache these coordinates since user is in a beta location
+      cacheCoordinates(userLat, userLng, location);
+      
+      return betaLocation;
     }
   }
 

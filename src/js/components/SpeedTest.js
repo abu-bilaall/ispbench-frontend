@@ -5,7 +5,7 @@
 
 import { animateValue, easing, getAnimationDuration } from '../utils/animations.js';
 import { dom, format, string, validate } from '../utils/helpers.js';
-import { findBetaLocation } from '../utils/api.js';
+import { findBetaLocation, getCachedCoordinateInfo } from '../utils/api.js';
 import { screenReader, focusManager, AriaHelper } from '../utils/accessibility.js';
 
 /**
@@ -554,51 +554,60 @@ export class SpeedTest {
         return;
       }
 
-      // IMPORTANT: Get FRESH location for each test (not cached) for accuracy
+      // Try to use cached coordinates first, then get fresh location if needed
+      const setupTelemetryWithLocation = (latitude, longitude, accuracy, fromCache = false) => {
+        try {
+          // Validate coordinates
+          if (!validate.isValidCoordinates(latitude, longitude)) {
+            console.warn('Invalid coordinates received, disabling telemetry');
+            resolve();
+            return;
+          }
+          
+          // Check if user is within beta zone (use cache if available)
+          const betaLocation = findBetaLocation(latitude, longitude, true);
+          
+          if (betaLocation) {
+            // Enable telemetry for beta zone users
+            speedtestInstance.setParameter('telemetry_level', 'basic');
+            speedtestInstance.setParameter(
+              'url_telemetry',
+              'https://api-production-473b.up.railway.app/speedtest/results/telemetry.php'
+            );
+            
+            // Use cached coordinates if available and user is still in beta location
+            const finalCoords = betaLocation.fromCache && betaLocation.cachedCoords ? 
+              betaLocation.cachedCoords : { latitude, longitude };
+            
+            const telemetryData = {
+              latitude: finalCoords.latitude,
+              longitude: finalCoords.longitude,
+              accuracy: accuracy || 'unknown',
+              betaLocation: betaLocation.shortName,
+              distance: betaLocation.distance,
+              fromCache: betaLocation.fromCache || false,
+              timestamp: Date.now(),
+              userAgent: navigator.userAgent.substring(0, 200) // Truncate for privacy
+            };
+            
+            speedtestInstance.setParameter('telemetry_extra', JSON.stringify(telemetryData));
+            console.log(`Telemetry enabled - user is within ${betaLocation.distance}m of ${betaLocation.shortName}${betaLocation.fromCache ? ' (using cached coordinates)' : ''}`);
+          } else {
+            console.log('Telemetry disabled - user is outside beta test zones');
+          }
+          
+          resolve();
+        } catch (error) {
+          console.error('Error processing location data for telemetry:', error);
+          resolve();
+        }
+      };
+
+      // First try to get fresh location for most accurate data
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          try {
-            const { latitude, longitude, accuracy } = position.coords;
-            
-            // Validate coordinates
-            if (!validate.isValidCoordinates(latitude, longitude)) {
-              console.warn('Invalid coordinates received, disabling telemetry');
-              resolve();
-              return;
-            }
-            
-            // Check if user is within beta zone
-            const betaLocation = findBetaLocation(latitude, longitude);
-            
-            if (betaLocation) {
-              // Enable telemetry for beta zone users
-              speedtestInstance.setParameter('telemetry_level', 'basic');
-              speedtestInstance.setParameter(
-                'url_telemetry',
-                'https://api-production-473b.up.railway.app/speedtest/results/telemetry.php'
-              );
-              
-              const telemetryData = {
-                latitude,
-                longitude,
-                accuracy: accuracy || 'unknown',
-                betaLocation: betaLocation.shortName,
-                distance: betaLocation.distance,
-                timestamp: Date.now(),
-                userAgent: navigator.userAgent.substring(0, 200) // Truncate for privacy
-              };
-              
-              speedtestInstance.setParameter('telemetry_extra', JSON.stringify(telemetryData));
-              console.log(`Telemetry enabled - user is within ${betaLocation.distance}m of ${betaLocation.shortName}`);
-            } else {
-              console.log('Telemetry disabled - user is outside beta test zones');
-            }
-            
-            resolve();
-          } catch (error) {
-            console.error('Error processing location data for telemetry:', error);
-            resolve();
-          }
+          const { latitude, longitude, accuracy } = position.coords;
+          setupTelemetryWithLocation(latitude, longitude, accuracy, false);
         },
         (error) => {
           // Enhanced error logging for different geolocation errors
@@ -618,8 +627,21 @@ export class SpeedTest {
           }
           
           console.error(errorMessage, error);
-          console.log('Telemetry disabled - location access failed');
-          resolve();
+          
+          // Try to use cached coordinates as fallback
+          const betaLocation = findBetaLocation(0, 0, true); // Check for cached coordinates
+          if (betaLocation && betaLocation.fromCache && betaLocation.cachedCoords) {
+            console.log('Using cached coordinates as fallback for telemetry');
+            setupTelemetryWithLocation(
+              betaLocation.cachedCoords.latitude, 
+              betaLocation.cachedCoords.longitude, 
+              'cached', 
+              true
+            );
+          } else {
+            console.log('Telemetry disabled - location access failed and no cached coordinates available');
+            resolve();
+          }
         },
         {
           timeout: 30000,
@@ -1079,15 +1101,27 @@ export class SpeedTest {
         (position) => {
           const { latitude, longitude, accuracy } = position.coords;
           
+          // Check if user is in a beta location and cache coordinates if so
+          const betaLocation = findBetaLocation(latitude, longitude);
+          
           // Store location data for use in speedtest telemetry
           const locationData = {
             latitude: latitude,
             longitude: longitude,
-            accuracy: accuracy || "unknown"
+            accuracy: accuracy || "unknown",
+            betaLocation: betaLocation ? betaLocation.shortName : null,
+            timestamp: Date.now()
           };
           localStorage.setItem('userLocation', JSON.stringify(locationData));
           localStorage.setItem('hasVisited', 'true');
           localStorage.removeItem('locationDeniedTimestamp');
+          
+          if (betaLocation) {
+            console.log(`User granted location access and is within ${betaLocation.shortName} (${betaLocation.distance}m away)`);
+          } else {
+            console.log('User granted location access but is outside beta test zones');
+          }
+          
           document.body.removeChild(modal);
         },
         (error) => {
