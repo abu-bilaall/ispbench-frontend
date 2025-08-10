@@ -98,7 +98,6 @@
   font-size: var(--text-sm);
   color: var(--text-muted);
   font-weight: var(--font-medium);
-  text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 
@@ -576,7 +575,6 @@
   font-size: var(--text-sm);
   color: var(--text-muted);
   font-weight: var(--font-medium);
-  text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 
